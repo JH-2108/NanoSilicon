@@ -95,7 +95,7 @@ module tb_jh8_cpu;
 
         $display("R0 = %d", uut.cpu.registers.registers[0]);
         $display("R1 = %d", uut.cpu.registers.registers[1]);
-        $display("RAM[144] = %d", uut.cpu.ram.memory[144]);
+        $display("RAM[0] = %d", uut.cpu.ram.memory[0]);
         $display("Final PC = %d", uo_out);
         $display("Halted = %b", uio_out[0]);
 
@@ -105,8 +105,8 @@ module tb_jh8_cpu;
             $display("FAIL: R0 incorrect");
         else if (uut.cpu.registers.registers[1] !== 8'd42)
             $display("FAIL: R1 incorrect");
-        else if (uut.cpu.ram.memory[144] !== 8'd42)
-            $display("FAIL: RAM[144] incorrect");
+        else if (uut.cpu.ram.memory[0] !== 8'd42)
+            $display("FAIL: RAM[0] incorrect");
         else if (uo_out !== 8'd8)
             $display("FAIL: Final PC incorrect");
         else
