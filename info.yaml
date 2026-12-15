@@ -4,7 +4,7 @@ project:
   discord: ""
   description: "A custom 8-bit CPU designed and implemented in Verilog."
   language: "Verilog"
-  clock_hz: 50000000
+  clock_hz: 20000000
   tiles: "1x1"
   top_module: "tt_um_nanosilicon"
   source_files:

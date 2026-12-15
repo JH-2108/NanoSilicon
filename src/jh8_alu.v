@@ -16,7 +16,7 @@ module jh8_alu (
     assign arithmetic_result =
         {1'b0, a} +
         {1'b0, arithmetic_b} +
-        subtract;
+        {8'b0, subtract};
 
     always @(*) begin
         result = 8'b0;
