@@ -45,14 +45,14 @@ The processor also supports conditional branching and a halt instruction.
 |General purpose registers| 4|
 |Register width|8 bits|
 |Program counter|8 bits|
-|Instruction memory|256 x 8 bit ROM|
-|Data memory|256 x 8 bit RAM|
+|Instruction memory|8 x 8 bit ROM|
+|Data memory|8 x 8 bit RAM|
 |Status flags| zero, carry negative|
 |Instruction encoding| variable length|
 |ASIC platform| GF180MCU|
 |Tiny Tapeout tile configuration| 1 x 1 tile|
-|Congifured clock period|33ns|
-|Equivalent target frequency| Approximately 30.3MHz|
+|Congifured clock period|70ns|
+|Equivalent target frequency| Approximately 14.286MHz|
 
 ## Architecture 
 The processor consists of the following major components:
