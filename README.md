@@ -62,7 +62,7 @@ The processor consists of the following major components:
 * **Register file**: Contains four general purpose 8 bit registers that are used to store processor operands and results.
 * **Program Counter**: Tracks the current instruction addresses and handles sequential execution and jumps.
 * **Instruction ROM**: Stores program instructions and immediate values
-* **Data RAM**: Provides 256 bytes of data storage.
+* **Data RAM**: Provides 8 bytes of data storage for processor operations. 
 * **Status flags**: Stores zero, carry and negative results.
 
 ## Architecture Diagram
@@ -143,18 +143,33 @@ The saved GTKWave layout is available at
 sim/nanosilicon.gtkw
 ### Integration test results 
 The recorded CPU integration test demonstrates:
-|Signal|Expected result|
-|---|---|
-|R0|42|
-|R1|42|
-|RAM[144]|42|
-|Final PC|8|
-|HALTED|1|
+|Signal|Expected result|Recorded result|
+|---|---|---|
+|R0|42|42|
+|R1|42|42|
+|RAM[0]|42|42|
+|Final PC|8|8|
+|HALTED|1|1|
 
-The test results matched the expected results. 
+**Integration test result: PASS**
+```text
+Loading program through Tiny Tapeout inputs...
+Program loading completed.
+Starting JH-8 execution
 
-The integration test reports:
-PASS: CPU integration test successful 
+Cycle|PC|Halt
+1|02|0
+2|04|0
+3|06|0
+4|07|0
+5|08|1
+
+R0 = 42
+R1 = 42
+RAM[0] = 42
+Final PC = 8
+Halted = 1
+```
 
 ### Automated GitHub actions
 The repository includes the automated workflows for:
@@ -165,7 +180,7 @@ The repository includes the automated workflows for:
 |docs.yaml| documentaion build|
 |fpga.yaml| FPGA bitstream generation|
 
-The GDS, documentation and test workflows have passed on the project repository's checked runs. 
+These workflows support the project's simulation, documentation, FPGA, and ASIC development processes.
 
 ### FPGA Hardware Validation
 NanoSilicon was tested using the Tiny Tapeout FPGA emulation board (board 3). 
