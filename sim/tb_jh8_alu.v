@@ -1,13 +1,15 @@
 `timescale 1ns/1ps
 module tb_jh8_alu;
-    reg [7:0] a;
-    reg [7:0] b;
-    reg [3:0]alu_op;
+    reg [7:0] a, b;
+    reg [3:0] alu_op;
     wire [7:0] result;
     wire carry;
     wire zero_flag;
     wire negative_flag;
+    integer i, j;
     integer errors;
+    reg [8:0] expected;
+
     jh8_alu uut (
         .a(a),
         .b(b),
@@ -17,52 +19,66 @@ module tb_jh8_alu;
         .zero_flag(zero_flag),
         .negative_flag(negative_flag)
     );
-    task check_result;
-        input [7:0] expected_value;
-        input expected_carry;
-        begin
-            #10;
-            if (result !== expected_value ||
-                carry !== expected_carry) begin
-                $display("FAIL: OP=%h RESULT=%h EXPECTED=%h",
-                    alu_op, result, expected_value);
-                errors = errors + 1;
-            end
-            else begin
-                $display("PASS: OP=%h RESULT=%h",
-                    alu_op, result);
+    initial begin
+        errors = 0;
+        a = 0;
+        b = 0;
+        alu_op = 0;
+
+        alu_op = 4'h3;
+        for (i = 0; i < 256; i = i + 1) begin
+            for (j = 0; j < 256; j = j + 1) begin
+                a = i;
+                b = j;
+                expected = i + j;
+                #1;
+
+                if (result !== expected[7:0] ||
+                    carry !== expected[8]) begin
+                    errors = errors + 1;
+                    if (errors <= 10)
+                        $display("ADD ERROR: %d + %d", i, j);
+                end
             end
         end
-    endtask
-    initial begin
 
-        errors = 0;
-        a=25;
-        b=10;
-        alu_op = 4'h3;
-        check_result (35, 0);
         alu_op = 4'h4;
-        check_result(15, 1);
-        alu_op = 4'h5;
-        check_result(8, 0);
-        alu_op = 4'h6;
-        check_result(27, 0);
-        alu_op = 4'h7;
-        check_result(19, 0);
-        alu_op = 4'h8;
-        check_result(230, 0);
-        a = 255;
-        b = 1;
-        alu_op = 4'h3;
-        check_result(0, 1);
-        a = 5;
-        b = 10;
-        alu_op = 4'h4;
-        check_result(251, 0);
+        for (i = 0; i < 256; i = i + 1) begin
+            for (j = 0; j < 256; j = j + 1) begin
+                a = i;
+                b = j;
+                expected = {1'b0, i} + {1'b0, ~j[7:0]} + 9'd1;
+                #1;
+
+                if (result !== expected[7:0] ||
+                    carry !== expected[8]) begin
+                    errors = errors + 1;
+                    if (errors <= 10)
+                        $display("SUB ERROR: %d - %d", i, j);
+                end
+            end
+        end
+
+        a = 8'hA5;
+        b = 8'h3C;
+
+        alu_op = 4'h5; #1;
+        if (result !== 8'h24) errors = errors + 1; 
+
+        alu_op = 4'h6; #1;
+        if (result !== 8'hBD) errors = errors + 1;
+
+        alu_op = 4'h7; #1;
+        if (result !== 8'h99) errors = errors + 1;
+
+        alu_op = 4'h8; #1; 
+        if (result !== 8'h5A) errors = errors + 1; 
+
         if (errors == 0)
-            $display("ALL ALU TESTS PASSED!");
+            $display("PASS: All 131072 arithmetic tests passed.");
         else
-            $display("ALU TESTS FAILED: %0d errors", errors);
+            $display("FAIL: %0d errors detected.", errors);
+
         $finish;
     end
 endmodule
