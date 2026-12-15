@@ -224,23 +224,41 @@ NanoSilicon uses the Tiny Tapeout GlobalFoundries GF180MCU design flow.
 The GDS workflow uses:
 * Tiny Tapeout GF180MCU template and implementation actions
 * GF180MCU D process configuration
-* Synthesis and physical implementation
-* Design precheck
-* gate-level simulation
-* layout viewer generation
+* RTL synthesis
+* Floorplanning and placement
+* Clock tree synthesis
+* Global and detailed routing
+* Physical verification
+* GDS generation
 
 ### Physical verification
 The recorded physical verification results are: 
 |Check|Recorded result|
 |---|---|
-|Design rule check (DRC) violations| 0 |
-|Layout versus schematic (LVS) violations| 0|
+|Detailed routing | Completed| 
+|Detailed routing violations | 0 | 
+|Magic DRC | 0 violations|
+|LVS| Circuits match uniquely|
 |Antenna violations| 0|
+|Setup timing violations | 0 | 
 |Hold timing violations| 0|
 
-**Timing limitations**: The latest recorded implementation report shows a worst setup slack (WNS) of around -0.885ns at a 33ns clock period. The design also has 8 setup timing violations and a setup TNS of approximately -3.195ns. 
+### Timing results 
+The latest implementation uses a configured clock period of 70ns, equivalent to approximately 14.286MHz. 
 
-Even though the physical verification checks have passed, the setup timing is not yet closed. There are still further cricitcal path optimization that may improve the processor's timing performance in the future. 
+|Timing metric | Result|
+|---|---|
+|Worst setup slack | Approximately +16.815ns|
+|Typical corner setup slack | Approximately +44.088ns |
+|Slow corner setup slack | Approximately +17.809ns|
+|Fast corner setup slack | approximately +50.815ns|
+|Setup violations | 0 |
+| Hold violations | 0 | 
+
+The previous 50 ns implementation had negative setup slack. The clock period was relaxed to 70ns to achieve positive setup slack across all reported process corners. 
+
+**Timing status: Setup and hold timing checks passed**
+**Verification note**: Magic DRC and LVS passed. KLayout DRC and XOR comparison were disabled in the configuration and were not performed. 
 
 ## GDS Layout visualization 
 An interactive visualization of the generated GDS layout will be added here. 
@@ -257,12 +275,12 @@ Further technical documentation is available in the docs/ directory:
 
 ## Future development and improvements 
 Planned areas of development and small improvements would be in:
-* Optimizing critical timing paths and improving setup slack.
-* Expanding processor functionality 
-* Expanding automated verification 
-* Improving instruction level verification and test coverage.
+* Expanding processor functionality
+* Increasing instruction level verification and test coverage
+* Improving automated verification
 * Further FPGA-based testing
-* Continued ASIC implementation and physical verification.  
+* Exploring additional memory and architecture optimizations.
+* Continued ASIC development and physical verification
 
 ## Small side notes and extras
 JH-8 was named after JH (my name: Jie Hao) and 8: 8 bit. 
