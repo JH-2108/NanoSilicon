@@ -11,11 +11,15 @@ module jh8_rom (
 
     reg [7:0] memory [0:7];
 
-    integer i;
-
-    initial begin
-        for (i = 0; i < 8; i = i + 1)
-            memory[i] = 8'h00;
+    initial begin 
+        memory[0] = 8'h20;
+        memory[1] = 8'h2A;
+        memory[2] = 8'hD0;
+        memory[3] = 8'h90;
+        memory[4] = 8'hC4;
+        memory[5] = 8'h90;
+        memory[6] = 8'h00;
+        memory[7] = 8'hF0;
     end
 
     always @(posedge clk) begin
