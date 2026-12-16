@@ -45,14 +45,14 @@ The processor also supports conditional branching and a halt instruction.
 |General purpose registers| 4|
 |Register width|8 bits|
 |Program counter|8 bits|
-|Instruction memory|256 x 8 bit ROM|
-|Data memory|256 x 8 bit RAM|
+|Instruction memory|8 x 8 bit ROM|
+|Data memory|8 x 8 bit RAM|
 |Status flags| zero, carry negative|
 |Instruction encoding| variable length|
 |ASIC platform| GF180MCU|
 |Tiny Tapeout tile configuration| 1 x 1 tile|
-|Congifured clock period|33ns|
-|Equivalent target frequency| Approximately 30.3MHz|
+|Congifured clock period|70ns|
+|Equivalent target frequency| Approximately 14.286MHz|
 
 ## Architecture 
 The processor consists of the following major components:
@@ -62,7 +62,7 @@ The processor consists of the following major components:
 * **Register file**: Contains four general purpose 8 bit registers that are used to store processor operands and results.
 * **Program Counter**: Tracks the current instruction addresses and handles sequential execution and jumps.
 * **Instruction ROM**: Stores program instructions and immediate values
-* **Data RAM**: Provides 256 bytes of data storage.
+* **Data RAM**: Provides 8 bytes of data storage for processor operations. 
 * **Status flags**: Stores zero, carry and negative results.
 
 ## Architecture Diagram
@@ -143,18 +143,33 @@ The saved GTKWave layout is available at
 sim/nanosilicon.gtkw
 ### Integration test results 
 The recorded CPU integration test demonstrates:
-|Signal|Expected result|
-|---|---|
-|R0|42|
-|R1|42|
-|RAM[144]|42|
-|Final PC|8|
-|HALTED|1|
+|Signal|Expected result|Recorded result|
+|---|---|---|
+|R0|42|42|
+|R1|42|42|
+|RAM[0]|42|42|
+|Final PC|8|8|
+|HALTED|1|1|
 
-The test results matched the expected results. 
+**Integration test result: PASS**
+```text
+Loading program through Tiny Tapeout inputs...
+Program loading completed.
+Starting JH-8 execution
 
-The integration test reports:
-PASS: CPU integration test successful 
+Cycle|PC|Halt
+1|02|0
+2|04|0
+3|06|0
+4|07|0
+5|08|1
+
+R0 = 42
+R1 = 42
+RAM[0] = 42
+Final PC = 8
+Halted = 1
+```
 
 ### Automated GitHub actions
 The repository includes the automated workflows for:
@@ -165,7 +180,7 @@ The repository includes the automated workflows for:
 |docs.yaml| documentaion build|
 |fpga.yaml| FPGA bitstream generation|
 
-The GDS, documentation and test workflows have passed on the project repository's checked runs. 
+These workflows support the project's simulation, documentation, FPGA, and ASIC development processes.
 
 ### FPGA Hardware Validation
 NanoSilicon was tested using the Tiny Tapeout FPGA emulation board (board 3). 
@@ -209,23 +224,41 @@ NanoSilicon uses the Tiny Tapeout GlobalFoundries GF180MCU design flow.
 The GDS workflow uses:
 * Tiny Tapeout GF180MCU template and implementation actions
 * GF180MCU D process configuration
-* Synthesis and physical implementation
-* Design precheck
-* gate-level simulation
-* layout viewer generation
+* RTL synthesis
+* Floorplanning and placement
+* Clock tree synthesis
+* Global and detailed routing
+* Physical verification
+* GDS generation
 
 ### Physical verification
 The recorded physical verification results are: 
 |Check|Recorded result|
 |---|---|
-|Design rule check (DRC) violations| 0 |
-|Layout versus schematic (LVS) violations| 0|
+|Detailed routing | Completed| 
+|Detailed routing violations | 0 | 
+|Magic DRC | 0 violations|
+|LVS| Circuits match uniquely|
 |Antenna violations| 0|
+|Setup timing violations | 0 | 
 |Hold timing violations| 0|
 
-**Timing limitations**: The latest recorded implementation report shows a worst setup slack (WNS) of around -0.885ns at a 33ns clock period. The design also has 8 setup timing violations and a setup TNS of approximately -3.195ns. 
+### Timing results 
+The latest implementation uses a configured clock period of 70ns, equivalent to approximately 14.286MHz. 
 
-Even though the physical verification checks have passed, the setup timing is not yet closed. There are still further cricitcal path optimization that may improve the processor's timing performance in the future. 
+|Timing metric | Result|
+|---|---|
+|Worst setup slack | Approximately +16.815ns|
+|Typical corner setup slack | Approximately +44.088ns |
+|Slow corner setup slack | Approximately +17.809ns|
+|Fast corner setup slack | approximately +50.815ns|
+|Setup violations | 0 |
+| Hold violations | 0 | 
+
+The previous 50 ns implementation had negative setup slack. The clock period was relaxed to 70ns to achieve positive setup slack across all reported process corners. 
+
+**Timing status: Setup and hold timing checks passed**
+**Verification note**: Magic DRC and LVS passed. KLayout DRC and XOR comparison were disabled in the configuration and were not performed. 
 
 ## GDS Layout visualization 
 An interactive visualization of the generated GDS layout will be added here. 
@@ -242,12 +275,12 @@ Further technical documentation is available in the docs/ directory:
 
 ## Future development and improvements 
 Planned areas of development and small improvements would be in:
-* Optimizing critical timing paths and improving setup slack.
-* Expanding processor functionality 
-* Expanding automated verification 
-* Improving instruction level verification and test coverage.
+* Expanding processor functionality
+* Increasing instruction level verification and test coverage
+* Improving automated verification
 * Further FPGA-based testing
-* Continued ASIC implementation and physical verification.  
+* Exploring additional memory and architecture optimizations.
+* Continued ASIC development and physical verification
 
 ## Small side notes and extras
 JH-8 was named after JH (my name: Jie Hao) and 8: 8 bit. 
