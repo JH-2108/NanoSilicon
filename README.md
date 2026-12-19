@@ -283,7 +283,7 @@ Planned areas of development and small improvements would be in:
 * Continued ASIC development and physical verification
 
 ## LICENSE 
-See [LICENSE](LICENSE.md) for more
+See [LICENSE](LICENSE) for more
 
 ## Small side notes and extras
 JH-8 was named after JH (my name: Jie Hao) and 8: 8 bit. 
